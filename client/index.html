@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaborative Canvas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>🎨 Collaborative Canvas</h1>
+        <span class="subtitle">Real-time Drawing</span>
+      </div>
+      <div class="header-right">
+        <div class="users-indicator">
+          <span class="users-icon">👥</span>
+          <span id="userCount">1</span>
+          <span>online</span>
+        </div>
+        <div id="connectionStatus" class="status-connected">● Connected</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-section">
+      <button id="brushBtn" class="tool-btn active" title="Brush">🖌️</button>
+      <button id="eraserBtn" class="tool-btn" title="Eraser">🧹</button>
+    </div>
+
+    <div class="toolbar-section">
+      <div class="color-palette" id="colorPalette"></div>
+      <input type="color" id="customColor" class="custom-color" title="Custom color">
+    </div>
+
+    <div class="toolbar-section">
+      <label>Size:</label>
+      <input type="range" id="brushSize" min="1" max="20" value="3" class="size-slider">
+      <span id="sizeValue">3px</span>
+    </div>
+
+    <div class="toolbar-section">
+      <button id="undoBtn" class="action-btn" title="Undo">↶</button>
+      <button id="redoBtn" class="action-btn" title="Redo">↷</button>
+      <button id="clearBtn" class="action-btn danger" title="Clear">🗑️</button>
+      <button id="downloadBtn" class="action-btn success" title="Download">💾</button>
+    </div>
+  </div>
+
+  <!-- Canvas Container -->
+  <div class="canvas-container">
+    <canvas id="canvas" width="1200" height="700"></canvas>
+    <div id="cursors"></div>
+  </div>
+
+  <!-- Users Panel -->
+  <div class="users-panel">
+    <h3>Online Users</h3>
+    <div id="usersList"></div>
+  </div>
+
+  <!-- Status Bar -->
+  <footer class="status-bar">
+    <div>User: <span id="userName"></span></div>
+    <div>Tool: <span id="currentTool">brush</span></div>
+    <div>History: <span id="historyInfo">1/1</span></div>
+  </footer>
+
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <script src="canvas.js"></script>
+  <script src="websocket.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
